@@ -34,9 +34,9 @@ pub fn main(init: std.process.Init) void {
 
     var count_it = count_map.iterator();
     const zero: Count = .{ .key = 1, .n = 0 };
-    var top_4 = [4]Count{ zero, zero, zero, zero };
+    var top_4 = [3]Count{ zero, zero, zero };
     const max: Count = .{ .key = 1, .n = std.math.maxInt(u32) };
-    var bot_4 = [4]Count{ max, max, max, max };
+    var bot_4 = [3]Count{ max, max, max };
     while (true) {
         const maybe_entry = count_it.next();
         if (maybe_entry == null) break;
@@ -45,8 +45,8 @@ pub fn main(init: std.process.Init) void {
         const n = entry.value_ptr.*;
         std.debug.print("[key] {d} => [value] {d}\n", .{ key, n });
 
-        if (n > top_4[3].n) {
-            top_4[3] = .{ .key = key, .n = n };
+        if (n > top_4[2].n) {
+            top_4[2] = .{ .key = key, .n = n };
             std.mem.sort(Count, &top_4, {}, desc);
         }
         std.debug.print("\tn = {d}, bot_4[0].n = {d}\n", .{ n, bot_4[0].n });
@@ -60,6 +60,6 @@ pub fn main(init: std.process.Init) void {
     std.debug.print("top_3 mul = {d}\n", .{result});
 
     std.debug.print("bot_4 = {any}\n", .{bot_4});
-    const bot_3_mul = bot_4[1].key * bot_4[2].key * bot_4[3].key;
+    const bot_3_mul = bot_4[0].key * bot_4[1].key * bot_4[2].key;
     std.debug.print("bot_3 mul = {d}\n", .{bot_3_mul});
 }
